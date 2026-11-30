@@ -1,0 +1,4 @@
+Matthew's account: EasyMock for class Account
+My account: EasyMock for class Account
+Matthew's new balance: EasyMock for class Account
+My new balance EasyMock for class Account
