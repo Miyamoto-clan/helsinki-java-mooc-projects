@@ -1,4 +1,3 @@
-
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -13,22 +12,33 @@ public class GuestListFromAFile {
 
         ArrayList<String> list = new ArrayList<>();
         // implement reading the file here.
-        System.out.println("");
-
-        System.out.println("Enter names, an empty line quits.");
-        while (true) {
-            String name = scanner.nextLine();
-            if (name.isEmpty()) {
-                break;
+        try (Scanner scan = new Scanner(Paths.get(file))) {
+            while (scan.hasNextLine()) {
+                list.add(scan.nextLine());
             }
+            System.out.println();
 
-            if (list.contains(name)) {
-                System.out.println("The name is on the list.");
-            } else {
-                System.out.println("The name is not on the list.");
+            System.out.println("Enter names, an empty line quits.");
+            while (true) {
+                String name = scanner.nextLine();
+                if (name.isEmpty()) {
+                    break;
+                }
+
+                if (list.contains(name)) {
+                    System.out.println("The name is on the list.");
+                } else {
+                    System.out.println("The name is not on the list.");
+                }
             }
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+            /*
+            catch (Exception e) {
+            throw new RuntimeException(e);
+            // use this in real-world to pass error back to server
+             */
         }
-
         System.out.println("Thank you!");
     }
 }
